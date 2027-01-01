@@ -1,68 +1,45 @@
-#  The Confidently Incorrect AI
+# The Confidently Incorrect AI
 
-##  The Original Idea
+A Chrome extension that explains the meaning and tone of a Discord message in simple English, using a language model running on your own computer.
 
-The idea behind this project came from a problem I often faced while using Discord.
+**Status:** experimental prototype, development paused.
 
-I had joined several Discord communities where people sent hundreds of messages every day. Whenever I wanted to join a conversation or simply understand what everyone was discussing, I had to scroll through the chat, read message after message, and figure out the context myself.
+## Why I built it
 
-It was time-consuming.
+Busy Discord servers get hundreds of messages a day, and catching up takes a long time. I wanted a private assistant that could help me understand what people were saying.
 
-So, I decided to build a local AI assistant that could:
+## What it does now
 
-- Read messages sent by members of a Discord group.
-- Generate a simple overview of the conversation.
-- Explain what people were discussing in easy-to-understand language.
-- Help me understand the context without reading hundreds of individual messages.
-- Suggest possible replies based on the conversation.
+1. You paste a message into the extension popup.
+2. The extension sends it to DeepSeek-R1 1.5B through Ollama on `localhost`.
+3. The model's explanation of its meaning and tone appears in the popup.
 
-The goal was simple: **Let AI catch me up on conversations so I wouldn't have to scroll endlessly.**
+**Not built yet:** reading chats automatically, summarising conversations and suggesting replies.
 
-##  What It Eventually Became
+## Tech stack
 
-Well, things didn't go exactly as planned.
+JavaScript, HTML, CSS, Chrome Extension (Manifest V3), Ollama, DeepSeek-R1 1.5B
 
-During testing, I discovered that my AI had some rather unusual interpretations of reality.
+## Running it
 
-For example:
+1. Install Ollama, then run `ollama pull deepseek-r1:1.5b`.
+2. Open `chrome://extensions`, turn on **Developer mode**, click **Load unpacked** and select this folder.
+3. See [setup-guide.md](setup-guide.md) for the full setup, and [architecture.md](architecture.md) for how the parts connect.
 
-| Question | AI's Answer |
-|---|---|
-| Who is Rahul Gandhi? | Vice President of India |
-| Who is Narendra Modi? | Former PM |
+## What I learned
 
-Apparently, this AI isn't living in the present. It's operating on its own timeline.
-
-And that's how an attempt to build a useful Discord assistant turned into a confidently incorrect AI from the future.
-
-## Tech Stack
-
-- JavaScript
-- HTML & CSS
-- Chrome Extension Manifest V3
-- Ollama
-- DeepSeek-R1 1.5B
-
-## What I Learned
-
-- Building Chrome extensions
-- Connecting JavaScript to a local LLM
-- Working with Ollama's API
+- Building a Chrome extension
+- Calling a local model's API from JavaScript
 - Debugging CORS errors
-- Understanding the limitations of small language models
+- Small models can sound confident and still be wrong
 
-## Known Limitations
+## Limitations
 
-- Sometimes generates factually incorrect answers.
-- Struggles with anime references and internet slang.
-- Does not have built-in live web search.
-- Can confidently produce incorrect information.
+- It can give factually incorrect answers.
+- It struggles with anime references and internet slang.
+- It has no live web search.
 
-##  Project Status
+## Next steps
 
-Experimental prototype. Development currently paused.
-
-## Disclaimer
-
-This project is for educational and experimental purposes.
-AI-generated answers should not be treated as factual information.
+- Summarise several pasted messages at once
+- Compare a larger model on the same test messages
